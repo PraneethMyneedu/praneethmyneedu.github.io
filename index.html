@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praneeth Myneedu | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function filterProjects(category) {
+            var cards = document.getElementsByClassName('project-card');
+            for (var i = 0; i < cards.length; i++) {
+                if (category === 'all' || cards[i].getAttribute('data-category') === category) {
+                    cards[i].style.display = 'flex';
+                } else {
+                    cards[i].style.display = 'none';
+                }
+            }
+
+            var buttons = document.getElementsByClassName('filter-btn');
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('active');
+            }
+            document.getElementById('btn-' + category).classList.add('active');
+        }
+    </script>
+</head>
+<body>
+    <div id="header">
+        <h1>Praneeth Myneedu</h1>
+        <p class="subtitle">B.S. in Artificial Intelligence | Minor in Computer Science — University of Arizona</p>
+        <div id="nav">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+
+    <div id="content">
+        <!-- About & Education -->
+        <div id="about" class="section-box">
+            <h2>About Me</h2>
+            <p>
+                Hi, I'm Praneeth! I am an Artificial Intelligence major with a minor in Computer Science at the
+                <strong>University of Arizona</strong> (Expected May 2028, GPA: 3.5). I enjoy building practical software,
+                solving algorithmic problems, and working with data science and web technologies.
+            </p>
+            <p>
+                Outside of class, I serve as a Teaching Assistant for Data Science, pursue Harvard's <strong>CS50AI</strong>
+                certification, and collaborate on coding projects with the <strong>Hack Path</strong> and
+                <strong>AI Student Clubs</strong>.
+            </p>
+        </div>
+
+        <!-- Technical Skills -->
+        <div id="skills" class="section-box">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Python</div>
+                <div class="skill-tag">Java</div>
+                <div class="skill-tag">HTML</div>
+                <div class="skill-tag">CSS</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">Node.js &amp; Express</div>
+                <div class="skill-tag">Pandas &amp; Scikit-learn</div>
+                <div class="skill-tag">Git &amp; GitHub</div>
+                <div class="skill-tag">Windows</div>
+            </div>
+        </div>
+
+        <!-- Technical Projects -->
+        <div id="projects" class="section-box">
+            <h2>Projects</h2>
+            <div class="filter-bar">
+                <input type="button" id="btn-all" class="filter-btn active" value="All" onclick="filterProjects('all')">
+                <input type="button" id="btn-python" class="filter-btn" value="Python & AI" onclick="filterProjects('python')">
+                <input type="button" id="btn-web" class="filter-btn" value="Web Dev" onclick="filterProjects('web')">
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card" data-category="python">
+                    <div>
+                        <h3>Degrees of Separation — CS50AI</h3>
+                        <p class="tech-label">Python • Breadth-First Search • CSV • Data Structures</p>
+                        <p>
+                            Built a Python program that finds the shortest connection between two actors using
+                            Breadth-First Search (BFS). Used sets, dictionaries, queues, and parent-node tracking
+                            to search actor-movie CSV datasets and handle edge cases like ambiguous names or disconnected actors.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="python">
+                    <div>
+                        <h3>Battleship Game</h3>
+                        <p class="tech-label">Python • Game Logic • Data Structures</p>
+                        <p>
+                            Developed a classic Battleship game in Python featuring grid-based ship placement,
+                            turn-based coordinate targeting, hit/miss tracking, and win-condition detection.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="web">
+                    <div>
+                        <h3>Group Store Marketplace</h3>
+                        <p class="tech-label">HTML • CSS • JavaScript • Node.js • Express • JSON</p>
+                        <p>
+                            Co-developed a full-stack multi-module online marketplace supporting user registration/login,
+                            session tokens, product listings, seller profiles, shopping cart checkout, and order management.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience & Leadership -->
+        <div id="experience" class="section-box">
+            <h2>Experience &amp; Leadership</h2>
+
+            <div class="exp-item">
+                <h3>Teaching Assistant — CS380: Principles of Data Science</h3>
+                <p class="meta">University of Arizona | August 2026 – Present</p>
+                <ul>
+                    <li>Guide students through Linear/Logistic Regression, SVM, K-Nearest Neighbors, and Neural Networks using Scikit-learn.</li>
+                    <li>Lead lab sessions and office hours covering probability distributions, MLE, and hypothesis testing.</li>
+                    <li>Evaluate student Python data pipelines, Pandas data wrangling, and exploratory visualizations.</li>
+                </ul>
+            </div>
+
+            <div class="exp-item">
+                <h3>Vice President — Math Student Club</h3>
+                <p class="meta">Andhra Pradesh, India | June 2022 – May 2024</p>
+                <ul>
+                    <li>Provided personalized academic mentoring to 60 students on complex mathematical topics.</li>
+                    <li>Organized weekly quizzes and interactive class activities to boost student engagement.</li>
+                    <li>Worked with faculty to evaluate and grade 1,000+ tests and assignments with timely feedback.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div id="contact" class="section-box">
+            <h2>Contact</h2>
+            <p><strong>Location:</strong> Tucson, AZ</p>
+            <p><strong>Email:</strong> <a href="mailto:pmyneedu@arizona.edu">pmyneedu@arizona.edu</a></p>
+            <p><strong>Phone:</strong> (919) 888-5723</p>
+        </div>
+    </div>
+
+    <div id="footer">
+        &copy; 2026 Praneeth Myneedu | Built with HTML, CSS &amp; JavaScript
+    </div>
+</body>
+</html>
